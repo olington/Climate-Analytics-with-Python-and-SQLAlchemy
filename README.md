@@ -1,185 +1,259 @@
-# sqlAlchemy-challenge
-Module 10 Challenge
-Part 1: Analyse and Explore the Climate Data
-In this section, you’ll use Python and SQLAlchemy to do a basic climate analysis and data exploration of your climate database. Specifically, you’ll use SQLAlchemy ORM queries, Pandas, and Matplotlib. To do so, complete the following steps:
+# Hawaii Climate Data Analysis and REST API
 
-Note that you’ll use the provided files (climate_starter.ipynb and hawaii.sqlite) to complete your climate analysis and data exploration.
+## Project Overview
 
-Use the SQLAlchemy create_engine() function to connect to your SQLite database.
+This project explores historical climate data from weather stations across Hawaii using Python, SQLAlchemy, SQLite, Pandas and Matplotlib.
 
-Use the SQLAlchemy automap_base() function to reflect your tables into classes, and then save references to the classes named station and measurement.
+The project combines relational database querying, exploratory data analysis, statistical analysis, data visualisation and REST API development to investigate historical precipitation and temperature patterns.
 
-Link Python to the database by creating a SQLAlchemy session.
-Perform a precipitation analysis and then a station analysis by completing the steps in the following two subsections.
+A Flask-based API provides programmatic access to climate data, allowing users to retrieve weather observations, station information and temperature statistics for selected date ranges.
 
-Precipitation Analysis
-Find the most recent date in the dataset.
+## Project Objectives
 
-Using that date, get the previous 12 months of precipitation data by querying the previous 12 months of data.
-Select only the "date" and "prcp" values.
+- Establish a connection between Python and a relational database.
+- Extract and manipulate climate data using SQLAlchemy ORM queries.
+- Analyse historical precipitation and temperature patterns.
+- Evaluate weather station activity and observation frequency.
+- Calculate descriptive statistics using Pandas.
+- Communicate analytical findings through data visualisations.
+- Develop a REST API for accessing historical climate data.
+- Return queried data in a structured JSON format.
 
-Load the query results into a Pandas DataFrame. Explicitly set the column names.
+## Technologies and Tools
 
-Sort the DataFrame values by "date".
+- Python
+- SQL
+- SQLAlchemy
+- SQLite
+- Pandas
+- Matplotlib
+- Flask
+- REST API
+- JSON
+- Jupyter Notebook
+- Git and GitHub
 
-Plot the results by using the DataFrame plot method
-Use Pandas to print the summary statistics for the precipitation data.
+## Dataset Overview
 
-Station Analysis
-Design a query to calculate the total number of stations in the dataset.
+The project uses historical climate observations stored in a SQLite database (`hawaii.sqlite`).
 
-Design a query to find the most-active stations (that is, the stations that have the most rows). To do so, complete the following steps:
+| Dataset Metric | Description |
+|---|---|
+| Database | Hawaii Climate Database |
+| Database type | SQLite |
+| Weather stations | 9 |
+| Most recent observation | 23 August 2017 |
+| Most active station | USC00519281 |
+| Primary measurements | Precipitation and temperature |
 
-List the stations and observation counts in descending order.
+### Database Structure
 
-Answer the following question: which station id has the greatest number of observations?
+The database contains two main tables: `measurement` and `station`.
 
-Using the most-active station id, calculate the lowest, highest, and average temperatures.
+#### Measurement Table
 
-Design a query to get the previous 12 months of temperature observation (TOBS) data. To do so, complete the following steps:
+| Variable | Description |
+|---|---|
+| `id` | Unique measurement identifier |
+| `station` | Weather station identification code |
+| `date` | Date of the weather observation |
+| `prcp` | Recorded precipitation |
+| `tobs` | Recorded temperature observation |
 
-Filter by the station that has the greatest number of observations.
+#### Station Table
 
-Query the previous 12 months of TOBS data for that station.
+| Variable | Description |
+|---|---|
+| `id` | Unique record identifier |
+| `station` | Weather station identification code |
+| `name` | Weather station name |
+| `latitude` | Geographical latitude |
+| `longitude` | Geographical longitude |
+| `elevation` | Weather station elevation |
 
-Plot the results as a histogram with bins=12
-Close your session.
+## Part 1: Climate Data Exploration and Analysis
 
-Part 2: Design Your Climate App
-Now that you’ve completed your initial analysis, you’ll design a Flask API based on the queries that you just developed. To do so, use Flask to create your routes as follows:
+### Database Integration
 
-/
-Start at the homepage.
+SQLAlchemy was used to establish a connection between Python and the SQLite climate database.
 
-List all the available routes.
+The database integration process involved:
 
-/api/v1.0/precipitation
-Convert the query results to a dictionary by using date as the key and prcp as the value.
+- Establishing a database connection using `create_engine()`.
+- Reflecting the existing database schema using `automap_base()`.
+- Mapping database tables to Python classes.
+- Creating references to the measurement and station tables.
+- Establishing a SQLAlchemy session to execute database queries.
+- Extracting query results for further analysis using Pandas.
+- Closing database sessions after completing the analysis.
 
-Return the JSON representation of your dictionary.
+This approach demonstrates the use of Object-Relational Mapping (ORM) to interact with relational databases through Python.
 
-/api/v1.0/stations
-Return a JSON list of stations from the dataset.
-/api/v1.0/tobs
-Query the dates and temperature observations of the most-active station for the previous year of data.
+### Precipitation Analysis
 
-Return a JSON list of temperature observations for the previous year.
+The precipitation analysis investigates rainfall observations during the final 12 months of available climate data.
 
-/api/v1.0/<start> and /api/v1.0/<start>/<end>
-Return a JSON list of the minimum temperature, the average temperature, and the maximum temperature for a specified start or start-end range.
+The analytical process involved:
 
-For a specified start, calculate TMIN, TAVG, and TMAX for all the dates greater than or equal to the start date.
+1. Identifying the most recent observation date in the database.
+2. Dynamically determining the previous 12-month period.
+3. Querying relevant precipitation records using SQLAlchemy.
+4. Extracting observation dates and precipitation values.
+5. Transforming the query results into a Pandas DataFrame.
+6. Sorting observations in chronological order.
+7. Visualising precipitation patterns using Matplotlib.
+8. Calculating descriptive statistics using Pandas.
 
-For a specified start date and end date, calculate TMIN, TAVG, and TMAX for the dates from the start date to the end date, inclusive.
+### Analytical Questions
 
+- How did precipitation vary over the observation period?
+- When were significant precipitation events recorded?
+- What were the minimum, maximum and average precipitation values?
+- What patterns can be identified from historical rainfall observations?
 
-Requirements
-Jupyter Notebook Database Connection (10 points)
-To receive all points, you must:
-Use the SQLAlchemy create_engine() function to connect to your SQLite database (1 point)
+### Weather Station Analysis
 
-Use the SQLAlchemy automap_base() function to reflect your tables into classes (3 points)
+The station analysis investigates the distribution of climate observations across Hawaii's weather monitoring stations.
 
-Save references to the classes named station and measurement (4 points)
+The analytical process involved:
 
-Link Python to the database by creating a SQLAlchemy session (1 point)
+- Calculating the total number of weather stations.
+- Grouping climate observations by station.
+- Calculating observation counts for each station.
+- Ranking weather stations by observation frequency.
+- Identifying the station with the highest number of observations.
+- Calculating minimum, maximum and average temperatures for the most active station.
+- Extracting temperature observations for the final 12 months of available data.
+- Visualising the temperature distribution using a histogram with 12 bins.
 
-Close your session at the end of your notebook (1 point)
+## Key Findings
 
-Precipitation Analysis (16 points)
-To receive all points, you must:
-Create a query that finds the most recent date in the dataset (8/23/2017) (2 points)
+- The climate database contains records from nine weather stations.
+- The most recent climate observation was recorded on 23 August 2017.
+- Weather station USC00519281 recorded the highest number of observations, making it the most active station in the dataset.
+- Historical precipitation observations provide insights into rainfall variability over the final 12 months of available data.
+- Temperature observations from the most active station provide a basis for understanding historical temperature distribution and variability.
 
-Create a query that collects only the date and precipitation for the last year of data without passing the date as a variable (4 points)
+## Data Visualisation
 
-Save the query results to a Pandas DataFrame to create date and precipitation columns (2 points)
+Matplotlib and Pandas were used to develop visualisations supporting the interpretation of climate data.
 
-Sort the DataFrame by date (2 points)
+### Precipitation Over Time
 
-Plot the results by using the DataFrame plot method with date as the x and precipitation as the y variables (4 points)
+A time-series visualisation was created to examine precipitation patterns over a 12-month period and identify periods of significant rainfall.
 
-Use Pandas to print the summary statistics for the precipitation data (2 points)
+### Temperature Distribution
 
-Station Analysis (16 points)
-To receive all points, you must:
-Design a query that correctly finds the number of stations in the dataset (9) (2 points)
+A histogram was created to examine the distribution of temperature observations recorded by the most active weather station over a 12-month period.
 
-Design a query that correctly lists the stations and observation counts in descending order and finds the most active station (USC00519281) (2 points)
+These visualisations help communicate patterns and variations that may not be immediately apparent in raw database records.
 
-Design a query that correctly finds the min, max, and average temperatures for the most active station (USC00519281) (3 points)
+## Part 2: Climate REST API Development
 
-Design a query to get the previous 12 months of temperature observation (TOBS) data that filters by the station that has the greatest number of observations (3 points)
+### Project Description
 
-Save the query results to a Pandas DataFrame (2 points)
+Following the exploratory climate analysis, a REST API was developed using Flask to provide programmatic access to the SQLite climate database.
 
-Correctly plot a histogram with bins=12 for the last year of data using tobs as the column to count. (4 points)
+The API enables users and external applications to retrieve climate information without needing direct access to the underlying database or write SQL queries.
 
-API SQLite Connection & Landing Page (10 points)
-To receive all points, your Flask application must:
-Correctly generate the engine to the correct sqlite file (2 points)
+SQLAlchemy was used to manage database connections and execute queries, while Flask was used to define API endpoints and return results in JSON format.
 
-Use automap_base() and reflect the database schema (2 points)
+### API Endpoints
 
-Correctly save references to the tables in the sqlite file (measurement and station) (2 points)
+| Endpoint | Description |
+|---|---|
+| `/` | Homepage displaying available API endpoints |
+| `/api/v1.0/precipitation` | Returns precipitation observations for the final 12 months of available data |
+| `/api/v1.0/stations` | Returns weather station information |
+| `/api/v1.0/tobs` | Returns temperature observations for the most active station over the final 12 months |
+| `/api/v1.0/<start>` | Returns temperature statistics from a specified start date |
+| `/api/v1.0/<start>/<end>` | Returns temperature statistics within a specified date range |
 
-Correctly create and binds the session between the python app and database (2 points)
+### Dynamic Temperature Queries
 
-Display the available routes on the landing page (2 points)
+The API supports user-defined date parameters, allowing users to retrieve temperature statistics for specific periods.
 
-API Static Routes (15 points)
-To receive all points, your Flask application must include:
-A precipitation route that:
+The calculated statistics include:
 
-Returns json with the date as the key and the value as the precipitation (3 points)
+- **TMIN:** Minimum recorded temperature.
+- **TAVG:** Average recorded temperature.
+- **TMAX:** Maximum recorded temperature.
 
-Only returns the jsonified precipitation data for the last year in the database (3 points)
+This functionality demonstrates the integration of dynamic database queries with web-based data services.
 
-A stations route that:
+### API Features
 
-Returns jsonified data of all of the stations in the database (3 points)
-A tobs route that:
+- Integration with a relational SQLite database.
+- Static and dynamic API endpoints.
+- Parameter-based database filtering.
+- SQL aggregation and statistical calculations.
+- Structured JSON responses.
+- Reusable access to historical climate data.
+- Separation of data storage and application functionality.
 
-Returns jsonified data for the most active station (USC00519281) (3 points)
+## Analytical Workflow
 
-Only returns the jsonified data for the last year of data (3 points)
+1. Connect to the SQLite database.
+2. Reflect the database schema using SQLAlchemy.
+3. Extract relevant climate observations.
+4. Transform query results into Pandas DataFrames.
+5. Perform exploratory and statistical analysis.
+6. Develop data visualisations.
+7. Build Flask API endpoints.
+8. Deliver climate information through JSON responses.
 
-API Dynamic Route (15 points)
-To receive all points, your Flask application must include:
-A start route that:
+## Technical Skills Demonstrated
 
-Accepts the start date as a parameter from the URL (2 points)
+- Relational database management
+- SQL querying and aggregation
+- Object-Relational Mapping (ORM)
+- Database schema reflection
+- Python database integration
+- Data extraction and transformation
+- Pandas DataFrame manipulation
+- Exploratory data analysis
+- Descriptive statistical analysis
+- Time-series data exploration
+- Data visualisation
+- REST API development
+- Dynamic query filtering
+- JSON data processing
+- Data delivery and application integration
 
-Returns the min, max, and average temperatures calculated from the given start date to the end of the dataset (4 points)
+## Practical Applications
 
-A start/end route that:
+The analytical and engineering techniques demonstrated in this project can be applied across different industries, including:
 
-Accepts the start and end dates as parameters from the URL (3 points)
+- Environmental monitoring and weather analytics.
+- Agricultural planning.
+- Tourism and travel analytics.
+- Business intelligence and reporting.
+- Historical data exploration.
+- Database-driven web applications.
+- Automated data services.
+- Integration between databases and external applications.
 
-Returns the min, max, and average temperatures calculated from the given start date to the given end date (6 points)
+## Future Improvements
 
-Coding Conventions and Formatting (8 points)
-To receive all points, your code must:
-Place imports at the top of the file, just after any module comments and docstrings, and before module globals and constants. (2 points)
+- Develop an interactive climate dashboard using Power BI or Plotly.
+- Visualise weather station locations using geographical maps.
+- Compare precipitation and temperature patterns across different stations.
+- Investigate seasonal climate trends.
+- Implement automated data quality and validation checks.
+- Explore weather forecasting using time-series models.
+- Migrate the SQLite database to PostgreSQL.
+- Add API documentation using Swagger or OpenAPI.
+- Implement API error handling and automated testing.
+- Deploy the API to a cloud-based platform.
 
-Name functions and variables with lowercase characters, with words separated by underscores. (2 points)
+## Conclusion
 
-Follow DRY (Don't Repeat Yourself) principles, creating maintainable and reusable code. (2 points)
+This project demonstrates an end-to-end data analytics workflow that combines database integration, data extraction, exploratory analysis, statistical calculations, data visualisation and API development.
 
-Use concise logic and creative engineering where possible. (2 points)
+By integrating Python, SQLAlchemy, SQLite and Flask, the project showcases how historical data stored in a relational database can be transformed into meaningful analytical insights and made accessible through a REST API.
 
-Deployment and Submission (6 points)
-To receive all points, you must:
-Submit a link to a GitHub repository that’s cloned to your local machine and contains your files. (2 points)
+## Author
 
-Use the command line to add your files to the repository. (2 points)
+**Ola Olupeka — Data Analyst**
 
-Include appropriate commit messages in your files. (2 points)
-
-Comments (4 points)
-To receive all points, your code must:
-Be well commented with concise, relevant notes that other developers can understand. (4 points)
-
-
-Assistance from the following- • Tutorial with Michael Wenz • Ask BCS sessions • ChatGPT References:
-
-In-class activities used for this assignment: https://git.bootcampcontent.com/University-of-Adelaide/UADEL-VIRT-DATA-PT-06-2023-U-LOLC/-/tree/main/01-Lesson-Plans/10-Advanced-SQL
+Python | SQL | SQLAlchemy | Power BI | Data Analytics | Database Management | API Development | Business Intelligence
